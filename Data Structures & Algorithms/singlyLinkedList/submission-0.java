@@ -1,16 +1,18 @@
 class LinkedList {
+
     class Node {
         int val;
         Node next;
 
         Node(int val) {
             this.val = val;
+            this.next = null;
         }
     }
 
-    Node head;
-    Node tail;
-    int size;
+    private Node head;
+    private Node tail;
+    private int size;
 
     public LinkedList() {
         head = null;
@@ -33,25 +35,28 @@ class LinkedList {
     }
 
     public void insertHead(int val) {
-        Node node = new Node(val);
-        node.next = head;
-        head = node;
+        Node newNode = new Node(val);
 
-        if (size == 0) {
-            tail = node;
+        if (head == null) {
+            head = newNode;
+            tail = newNode;
+        } else {
+            newNode.next = head;
+            head = newNode;
         }
 
         size++;
     }
 
     public void insertTail(int val) {
-        Node node = new Node(val);
+        Node newNode = new Node(val);
 
-        if (size == 0) {
-            head = tail = node;
+        if (head == null) {
+            head = newNode;
+            tail = newNode;
         } else {
-            tail.next = node;
-            tail = node;
+            tail.next = newNode;
+            tail = newNode;
         }
 
         size++;
@@ -79,18 +84,19 @@ class LinkedList {
             curr = curr.next;
         }
 
-        if (curr.next == tail) {
+        curr.next = curr.next.next;
+
+        if (index == size - 1) {
             tail = curr;
         }
 
-        curr.next = curr.next.next;
         size--;
-
         return true;
     }
 
     public ArrayList<Integer> getValues() {
         ArrayList<Integer> result = new ArrayList<>();
+
         Node curr = head;
 
         while (curr != null) {
